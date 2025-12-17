@@ -1,3 +1,6 @@
+17 Dec 2025
+- Integrade paypal
+
 🗄️ Database Initialization Guide
 
 Before running the application, you must set up the database.
