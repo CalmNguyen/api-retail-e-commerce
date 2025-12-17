@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using retail_e_commerce.AutoMapper;
+using retail_e_commerce.Base;
 using retail_e_commerce.Common;
 using retail_e_commerce.Data;
+using retail_e_commerce.DTOs.Paypal;
 using retail_e_commerce.Filters;
 using System.Reflection;
 using System.Xml;
@@ -61,6 +63,13 @@ builder.Services.AddCors(option => option.AddPolicy("clientWeb",
         policy.AllowAnyMethod();
         policy.AllowCredentials();
     }));
+builder.Services.AddHttpContextAccessor();
+builder.Services.Configure<CloudflareR2Options>(
+    builder.Configuration.GetSection("CloudflareR2"));
+
+builder.Services.AddScoped<ICloudflareR2Service, CloudflareR2Service>();
+
+builder.Services.Configure<PayPalSettings>(builder.Configuration.GetSection("PayPalSettings"));
 
 var app = builder.Build();
 
