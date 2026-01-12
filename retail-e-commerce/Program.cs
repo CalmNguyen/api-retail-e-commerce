@@ -4,6 +4,7 @@ using retail_e_commerce.Base;
 using retail_e_commerce.Common;
 using retail_e_commerce.Data;
 using retail_e_commerce.DTOs.Paypal;
+using retail_e_commerce.DTOs.Sepay;
 using retail_e_commerce.Filters;
 using System.Reflection;
 using System.Xml;
@@ -70,6 +71,10 @@ builder.Services.Configure<CloudflareR2Options>(
 builder.Services.AddScoped<ICloudflareR2Service, CloudflareR2Service>();
 
 builder.Services.Configure<PayPalSettings>(builder.Configuration.GetSection("PayPalSettings"));
+
+builder.Services.Configure<SePayOptions>(
+    builder.Configuration.GetSection("SePay")
+);
 
 var app = builder.Build();
 

@@ -4,6 +4,7 @@ using Newtonsoft.Json;
 using retail_e_commerce.Common;
 using System.Globalization;
 using System.Net;
+using Azure.Core;
 
 namespace retail_e_commerce.Filters
 {
@@ -28,6 +29,33 @@ namespace retail_e_commerce.Filters
                 Thread.CurrentThread.CurrentCulture = culture;
                 Thread.CurrentThread.CurrentUICulture = culture;
             }
+
+            if (context.HttpContext.Request.Headers.TryGetValue("Authorization", out var token))
+            {
+                string tokenParse = token.ToString().ToLower();
+                if (!string.IsNullOrEmpty(tokenParse) && !tokenParse.Contains("bearer"))
+                {
+                    if(tokenParse.ToString().ToLower() == $"apikey {_configuration["SePay:ApiKeyValidator"]}")
+                    {
+                        await next();
+                        return;
+                    }
+                    else
+                    {
+                        context.Result = new JsonResult(new
+                        {
+                            Success = false,
+                            Message = "Apikey not found"
+                        })
+                        {
+                            StatusCode = (int)HttpStatusCode.Forbidden
+                        };
+                        return;
+                    }
+                }
+                
+            }
+
             Exception? exception = null;
             var reqTime = DateTime.Now;
             ActionExecutedContext? response = null;

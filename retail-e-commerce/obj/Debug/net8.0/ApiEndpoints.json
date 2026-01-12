@@ -270,6 +270,53 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "retail_e_commerce.Controllers.SepayController",
+    "Method": "CreateQr",
+    "RelativePath": "api/Sepay/CreateQr",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "orderId",
+        "Type": "System.Int64",
+        "IsRequired": false
+      },
+      {
+        "Name": "totalAmount",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "retail_e_commerce.Controllers.SepayController",
+    "Method": "IPN",
+    "RelativePath": "api/Sepay/IPN",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "retail_e_commerce.DTOs.Sepay.SePayIpnRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "retail_e_commerce.Controllers.UploadController",
     "Method": "Image",
     "RelativePath": "api/Upload/Image",
