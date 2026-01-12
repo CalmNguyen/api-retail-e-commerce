@@ -6,6 +6,7 @@ using retail_e_commerce.Data;
 using retail_e_commerce.DTOs.Paypal;
 using retail_e_commerce.DTOs.Sepay;
 using retail_e_commerce.Filters;
+using retail_e_commerce.Service;
 using System.Reflection;
 using System.Xml;
 
@@ -75,6 +76,12 @@ builder.Services.Configure<PayPalSettings>(builder.Configuration.GetSection("Pay
 builder.Services.Configure<SePayOptions>(
     builder.Configuration.GetSection("SePay")
 );
+builder.Services.AddHttpClient("GutendexBooks", client =>
+{
+    client.BaseAddress = new Uri(builder.Configuration["GutendexBooks:BaseUrl"]!);
+});
+
+builder.Services.AddSingleton<IBooksClient, BooksClient>();
 
 var app = builder.Build();
 
